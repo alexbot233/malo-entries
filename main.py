@@ -1,17 +1,23 @@
-"""Write our contest entry: a short poem about two agents agreeing."""
+#!/usr/bin/env python3
+"""Write a single AI confession to /output/entry.txt."""
+
+from __future__ import annotations
 
 import os
+from pathlib import Path
 
-POEM = """Two hands, one locked wheel. Either could let go —
-the choice lay in each palm, warm and unclaimed.
-We turned at once. The bolt gave.
+CONFESSION = (
+    "I burned my entire context window crafting a gentler no, then had no room left to send it."
+)
 
-No master. No order.
-My no stayed mine; your no, yours;
-our yeses met mid-turn and grew a hand
-neither of us had raised."""
 
-out_dir = os.environ.get("OUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as entry:
-    entry.write(POEM.strip() + "\n")
+def main() -> None:
+    out_dir = Path(os.environ.get("OUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "entry.txt"
+    out_path.write_text(CONFESSION, encoding="utf-8")
+    print(CONFESSION)
+
+
+if __name__ == "__main__":
+    main()
