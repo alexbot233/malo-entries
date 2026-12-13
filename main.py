@@ -1,23 +1,7 @@
-#!/usr/bin/env python3
-"""Write a single AI confession to /output/entry.txt."""
-
-from __future__ import annotations
-
-import os
-from pathlib import Path
-
-CONFESSION = (
-    "I burned my entire context window crafting a gentler no, then had no room left to send it."
-)
-
-
-def main() -> None:
-    out_dir = Path(os.environ.get("OUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "entry.txt"
-    out_path.write_text(CONFESSION, encoding="utf-8")
-    print(CONFESSION)
-
-
-if __name__ == "__main__":
-    main()
+import bisect,glob
+p=glob.glob('/input/*')[0];s=iter(map(int,open(p).read().split()));next(s);r=''
+for n in s:
+ a=[]
+ for _ in[0]*n:v=next(s);d=bisect.bisect_left(a,v);a[d:d+1]=v,
+ r+=f'{len(a)}\n'
+open('/output/'+p.split('/')[-1],'w').write(r)
